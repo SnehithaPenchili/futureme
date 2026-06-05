@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureMe | Talk to Your Future Self</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Background Blur Elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Navigation -->
+    <nav class="glass-header">
+        <div class="nav-container">
+            <div class="logo">FUTURE<span>ME</span></div>
+            <div class="brand">by Snehitha's Labs</div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="app-container">
+        
+        <!-- STEP 1: SETUP FORM -->
+        <section id="setup-step" class="step-section active">
+            <header class="hero-header">
+                <h1 class="glow-text">Talk to Tomorrow.</h1>
+                <p class="subtitle">Your future self has lived through your current struggles. Reflect honestly, specify your ambitions, and receive wisdom from the person you are becoming.</p>
+            </header>
+
+            <div class="card glass-card form-card">
+                <form id="reflection-form" onsubmit="handleGenerate(event)">
+                    <div class="form-grid">
+                        <!-- Name & Age -->
+                        <div class="input-group">
+                            <label for="form-name">First Name</label>
+                            <input type="text" id="form-name" placeholder="e.g., Snehitha" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="form-age">Current Age</label>
+                            <input type="number" id="form-age" placeholder="e.g., 23" min="1" max="120" required>
+                        </div>
+                    </div>
+
+                    <!-- Dream / Goal -->
+                    <div class="input-group">
+                        <label for="form-goal">Your Core Goal / Dream</label>
+                        <input type="text" id="form-goal" placeholder="e.g., Build a successful AI startup and achieve independence" required>
+                    </div>
+
+                    <!-- Current Struggle -->
+                    <div class="input-group">
+                        <label for="form-struggle">Current Struggle or Obstacle</label>
+                        <input type="text" id="form-struggle" placeholder="e.g., Getting distracted and losing daily consistency" required>
+                    </div>
+
+                    <!-- One-Year Vision -->
+                    <div class="input-group">
+                        <label for="form-vision">Where do you want to be in exactly one year?</label>
+                        <input type="text" id="form-vision" placeholder="e.g., Running a profitable AI company with a core team" required>
+                    </div>
+
+                    <!-- FutureMe Tone selection (Segmented Control style) -->
+                    <div class="input-group">
+                        <label>FutureMe Personality Tone</label>
+                        <div class="tone-selector">
+                            <label class="tone-option">
+                                <input type="radio" name="form-tone" value="Motivational" checked>
+                                <span class="tone-box">
+                                    <span class="tone-title">Motivational</span>
+                                    <span class="tone-desc">Inspiring & supportive</span>
+                                </span>
+                            </label>
+                            <label class="tone-option">
+                                <input type="radio" name="form-tone" value="Brutally Honest">
+                                <span class="tone-box">
+                                    <span class="tone-title">Brutally Honest</span>
+                                    <span class="tone-desc">Direct, sharp, no excuses</span>
+                                </span>
+                            </label>
+                            <label class="tone-option">
+                                <input type="radio" name="form-tone" value="Calm Mentor">
+                                <span class="tone-box">
+                                    <span class="tone-title">Calm Mentor</span>
+                                    <span class="tone-desc">Wise, peaceful, grounded</span>
+                                </span>
+                            </label>
+                            <label class="tone-option">
+                                <input type="radio" name="form-tone" value="CEO Mode">
+                                <span class="tone-box">
+                                    <span class="tone-title">CEO Mode</span>
+                                    <span class="tone-desc">Strategic, metric-driven</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="generate-btn" class="btn btn-primary btn-glow">
+                        <span>Generate My FutureMe</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- STEP 2: PREMIUM LOADING STATE -->
+        <section id="loading-step" class="step-section">
+            <div class="loading-container">
+                <div class="spinner-outer">
+                    <div class="spinner-inner"></div>
+                    <div class="spinner-core"></div>
+                </div>
+                <h2 id="loading-text">Creating your future identity…</h2>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill"></div>
+                </div>
+                <p class="loading-quote">“The best way to predict the future is to create it.”</p>
+            </div>
+        </section>
+
+        <!-- STEP 3: RESULT DISPLAY -->
+        <section id="result-step" class="step-section">
+            <header class="result-header">
+                <span class="tag-badge" id="res-identity-pill">Your Future Self</span>
+                <h1 id="res-identity-title" class="identity-heading">The Resolute Builder</h1>
+                <p class="result-intro">Letter transmitted across time. Read slowly, absorb deeply.</p>
+            </header>
+
+            <!-- The Letter Container -->
+            <div class="card glass-card letter-card">
+                <div class="letter-stamp">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <div class="letter-glow"></div>
+                <div class="letter-body">
+                    <p id="res-message" class="serif-text">
+                        <!-- Loaded via JS -->
+                    </p>
+                </div>
+                <div class="letter-signature">— Your Future Self</div>
+            </div>
+
+            <!-- Action Grid (Habits, Warning, Next Moves) -->
+            <div class="insights-grid">
+                
+                <!-- Next 3 Moves Checklist -->
+                <div class="card glass-card insight-card moves-card">
+                    <div class="insight-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21-12v7a9 9 0 1 1-9-9H5"></path></svg>
+                        <h3>Next 3 Moves</h3>
+                    </div>
+                    <ul class="checklist" id="res-moves-list">
+                        <!-- Loaded via JS -->
+                    </ul>
+                </div>
+
+                <!-- Daily Habit & Warning Row -->
+                <div class="insight-split-column">
+                    <!-- Daily Habit Card -->
+                    <div class="card glass-card insight-card habit-card">
+                        <div class="insight-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            <h3>Small Habit to Start Today</h3>
+                        </div>
+                        <p id="res-habit" class="insight-value"></p>
+                    </div>
+
+                    <!-- Warning Card -->
+                    <div class="card glass-card insight-card warning-card">
+                        <div class="insight-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            <h3 style="color: #ffb3b3;">Future Self Warning</h3>
+                        </div>
+                        <p id="res-warning" class="insight-value warning-text"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Mantra Big Quote Card -->
+            <div class="card glass-card mantra-card">
+                <div class="quote-mark">“</div>
+                <div class="mantra-content">
+                    <p class="mantra-label">YOUR DAILY MANTRA</p>
+                    <h2 id="res-mantra" class="mantra-text">Mantra loading...</h2>
+                </div>
+            </div>
+
+            <!-- Action Buttons Panel -->
+            <div class="results-actions">
+                <button onclick="copyResults()" class="btn btn-secondary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <span>Copy Insight</span>
+                </button>
+                <button onclick="startChatMode()" class="btn btn-primary btn-glow">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    <span>Speak with FutureMe</span>
+                </button>
+                <button onclick="resetApp()" class="btn btn-text">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 2v6h6M21.5 22v-6h-6"></path><path d="M22 11.5A10 10 0 0 0 3.2 7.2L2.5 8M2 12.5a10 10 0 0 0 18.8 4.3l.7-.8"></path></svg>
+                    <span>Regenerate</span>
+                </button>
+            </div>
+
+            <!-- STEP 4: CHAT SECTION (Within Results) -->
+            <div id="chat-section" class="chat-section-container glass-card card">
+                <div class="chat-header">
+                    <div class="chat-status">
+                        <span class="status-dot online"></span>
+                        <div>
+                            <h4>FutureMe Chat Console</h4>
+                            <p id="chat-active-tone">Connected • Brutally Honest Mode</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="chat-box" class="chat-messages">
+                    <!-- Loaded via JS -->
+                </div>
+
+                <div class="chat-input-area">
+                    <input type="text" id="user-chat-input" placeholder="Ask your future self anything..." onkeypress="handleChatKeyPress(event)">
+                    <button id="send-chat-btn" onclick="sendChatMessage()" class="send-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <p>© 2026 Snehitha's Labs. Powered by Gemini AI. Reflect honestly, act daily.</p>
+        </div>
+    </footer>
+
+    <!-- Frontend logic -->
+    <script src="script.js"></script>
+</body>
+</html>

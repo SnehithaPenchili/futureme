@@ -1,0 +1,11 @@
+{
+  "name": "futureme-netlify",
+  "version": "1.0.0",
+  "description": "AI-powered personal reflection platform with Netlify Serverless Functions",
+  "scripts": {
+    "build": "echo 'Ready to deploy'"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0"
+  }
+}
