@@ -128,3 +128,4 @@ npm run dev
     "reply": "Focus on shipping the landing page..."
   }
   ```
+  ```https://6a22bedaa3c7f350ff73d7db--effulgent-paletas-6412b4.netlify.app/```
